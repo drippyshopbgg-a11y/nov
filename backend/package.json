@@ -1,0 +1,75 @@
+{
+  "name": "rustyball-steam",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "start": "node --import tsx src/server.ts",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "prices": "node --import tsx src/worker.ts",
+    "bot": "node --import tsx src/bot/worker.ts",
+    "import:coinflips": "node --import tsx src/import-coinflips.ts",
+    "migrate": "node --import tsx src/migrate.ts",
+    "setup": "node setup.mjs",
+    "verify:steam": "node --import tsx verify-steam.mjs",
+    "restore": "node restore.mjs"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^24.19.5",
+    "@types/passport": "^1.0.17",
+    "@types/passport-steam": "^1.0.6",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "ioredis": "^6.2.0",
+    "jsonwebtoken": "^9.0.3",
+    "lucide-react": "^1.94.0",
+    "passport": "^0.7.0",
+    "passport-steam": "^1.0.18",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "steam-totp": "^2.1.2",
+    "steam-tradeoffer-manager": "^2.13.0",
+    "steam-user": "^5.3.0",
+    "steamcommunity": "^3.50.3",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "zod": "^4.6.7",
+    "steam-session": "1.9.4"
+  },
+  "overrides": {
+    "steamcommunity": {
+      "request": "npm:@cypress/request@^3.0.10",
+      "cheerio": "^1.1.2"
+    },
+    "steam-appticket": {
+      "protobufjs": "^7.6.6"
+    },
+    "adm-zip": "0.6.1",
+    "css-what": "8.1.0",
+    "uuid": "11.1.1",
+    "qs": "6.17.2",
+    "image-size": "2.4.0"
+  },
+  "devDependencies": {
+    "@types/steam-totp": "^2.1.2",
+    "@types/steam-tradeoffer-manager": "^2.11.2",
+    "@types/steam-user": "^5.1.1",
+    "@types/steamcommunity": "^3.50.0"
+  }
+}
